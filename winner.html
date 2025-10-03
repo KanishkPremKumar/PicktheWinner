@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <h1>Winner Details</h1>
+    {% if winners %}
+    <div class="winner-container">
+        <p><strong>Winners for the selected date:</strong></p>
+        <ul>
+            {% for winners in winners %}
+            <li>
+                <p><strong>Name:</strong> {{ winner['name'] }}</p>
+                <p><strong>Phone:</strong> {{ winner['phone'] }}</p>
+                <p><strong>Total Amount:</strong> {{ winner['total_amount'] }}</p>
+                <p><strong>Date:</strong> {{ winner['date'] }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% else %}
+    <p class="message">{{ message }}</p>
+    {% endif %}
+    <a href="/">Back to Entry Page</a>
+</body>
+</html>
